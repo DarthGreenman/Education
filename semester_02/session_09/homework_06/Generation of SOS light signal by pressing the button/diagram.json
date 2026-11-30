@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": -3,
+      "left": 1.4,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 92.6,
+      "left": 278.4,
+      "attrs": { "color": "yellow"}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 24,
+      "left": 229.85,
+      "rotate": 90,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -61.2,
+      "left": 282.2,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 24,
+      "left": 277.85,
+      "rotate": 90,
+      "attrs": { "value": "158" }
+    }
+  ],
+  "connections": [
+    [ "uno:5V", "r1:1", "red", [ "h-36.3", "v-172.6", "h249.6" ] ],
+    [ "uno:GND.1", "btn1:2.r", "black", [ "h126.8", "v44.7", "h-9.8" ] ],
+    [ "r1:2", "uno:12", "yellow", [ "h0", "v37.2" ] ],
+    [ "uno:12", "btn1:1.l", "yellow", [ "h0" ] ],
+    [ "led1:A", "r2:1", "orange", [ "v0" ] ],
+    [ "r2:2", "uno:13", "orange", [ "h0", "v27.6" ] ],
+    [ "led1:C", "uno:GND.1", "black", [ "v96", "h0.4" ] ]
+  ],
+  "dependencies": {}
+}
