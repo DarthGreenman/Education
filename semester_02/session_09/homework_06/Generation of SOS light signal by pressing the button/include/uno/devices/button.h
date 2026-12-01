@@ -16,7 +16,7 @@
 #include <common.h>
 #include <electronic_component.h>
 #include <integrator.h>
-#include <interfaces_traits_math.h>
+#include <has_math.h>
 
 
 #if defined(_MSC_VER)

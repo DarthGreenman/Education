@@ -15,7 +15,7 @@
 #include <abs.h>
 #include <common.h>
 #include <exp.h>
-#include <interfaces_traits_math.h>
+#include <has_math.h>
 #include <mcomp.h>
 #include <real_number.h>
 
@@ -55,8 +55,8 @@ namespace math {
 		using value_type = T;
 		using coeff_type = C;
 		static_assert(core::is_arithmetic_integer_v<value_type>, "Only integer types are supported.");
-		static_assert(has_static_mantissa_v<coeff_type>, "C must have a static member mantissa.");
-		static_assert(has_static_exponent_v<coeff_type>, "C must have a static member exponent.");
+		static_assert(has_mantissa_v<coeff_type>, "C must have a static member mantissa.");
+		static_assert(has_exponent_v<coeff_type>, "C must have a static member exponent.");
 		static constexpr auto base_of_the_number_system = 10u;
 		static_assert(coeff_type::mantissa > 0, "Alpha must be positive.");
 		static_assert(coeff_type::mantissa < exp_v<base_of_the_number_system, abs_v<coeff_type::exponent>>,

@@ -13,7 +13,7 @@
 
 #include <array.h>
 #include <common.h>
-#include <interfaces_traits_control.h>
+#include <has_control.h>
 #include <mcat.h>
 #include <mcomp.h>
 #include <mselect.h>

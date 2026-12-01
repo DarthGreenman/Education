@@ -68,7 +68,7 @@
 #include <mcomp.h>
 #include <abs.h>
 #include <exp.h>
-#include <interfaces_traits_math.h>
+#include <has_math.h>
 
 
 namespace math {
@@ -93,8 +93,8 @@ namespace math {
 	*/
 	template<typename T>
 	struct ratio {
-		static_assert(has_static_mantissa_v<T>, "T must provide static constexpr mantissa.");
-		static_assert(has_static_exponent_v<T>, "T must provide static constexpr exponent.");
+		static_assert(has_mantissa_v<T>, "T must provide static constexpr mantissa.");
+		static_assert(has_exponent_v<T>, "T must provide static constexpr exponent.");
 
 		static constexpr auto antecedent = T::mantissa;                   /**< Первый член отношения. */
 		static constexpr auto consequent = exp_v<10, abs_v<T::exponent>>; /**< Первый член отношения. */

@@ -36,7 +36,7 @@
 #include <common.h>
 #include <hysteresis.h>
 #include <basic_types.h>
-#include <interfaces_traits_math.h>
+#include <has_math.h>
 #include <dividers.h>
 #include <electronic_component.h>
 

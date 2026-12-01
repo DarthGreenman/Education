@@ -14,7 +14,7 @@
 #include <abs.h>
 #include <common.h>
 #include <fixed_point.h>
-#include <interfaces_traits_math.h>
+#include <has_math.h>
 #include <log.h>
 #include <mcat.h>
 #include <mcomp.h>
@@ -75,8 +75,8 @@ namespace math {
 	template<typename T>
 	struct calculate_fraction {
 	private:
-		static_assert(has_static_antecedent_v<T>, "T must provide static constexpr antecedent.");
-		static_assert(has_static_consequent_v<T>, "T must provide static constexpr consequent.");
+		static_assert(has_antecedent_v<T>, "T must provide static constexpr antecedent.");
+		static_assert(has_consequent_v<T>, "T must provide static constexpr consequent.");
 		static constexpr auto num = abs_v<T::antecedent>;
 		static constexpr auto den = T::consequent;
 	public:

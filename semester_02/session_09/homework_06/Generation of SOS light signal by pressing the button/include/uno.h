@@ -5,7 +5,7 @@
 
 
 #include <callbacks.h>
-#include <interfaces_traits_control.h>
+#include <has_control.h>
 #include <scheduler.h>
 #include <task.h>
 #include <task_scheduler.h>
@@ -17,7 +17,7 @@
 #include <common.h>
 #include <fixed_point.h>
 #include <functional.h>
-#include <interfaces_traits_core.h>
+#include <has_core.h>
 #include <mcat.h>
 #include <mcomp.h>
 #include <mconstr.h>
@@ -36,7 +36,7 @@
 #include <exp.h>
 #include <hysteresis.h>
 #include <integrator.h>
-#include <interfaces_traits_math.h>
+#include <has_math.h>
 #include <log.h>
 #include <real_number.h>
 #include <sma.h>
