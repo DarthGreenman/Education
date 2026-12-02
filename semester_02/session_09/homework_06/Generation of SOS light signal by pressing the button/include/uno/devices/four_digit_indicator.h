@@ -174,7 +174,7 @@ namespace uno {
 
 				digit_component::write(signal_value);                                 /**< Записывает сигнал в контакты разряда, который нужно обновить. */
 				segment_component::show(static_cast<uint32_t>(_segment_map[number])); /**< Выводит значение на сегмент разряда, который нужно обновить. */
-				constexpr auto pins_wrappers = digit_component::get_pins_wrappers();  /**< Сбросывает сигнал на контактах разряда, который нужно обновить. */
+				constexpr auto pins_wrappers = digit_component::get_pins_wrappers();  /**< Сбрасывает сигнал на контактах разряда, который нужно обновить. */
 
 				digit_component::write(~signal_value, (pins_wrappers())[index]);
 			};

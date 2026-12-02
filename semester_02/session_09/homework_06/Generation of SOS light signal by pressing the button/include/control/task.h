@@ -26,8 +26,14 @@ namespace control {
 	class task {
 	public:
 		constexpr task() = delete;
-		task(M&& method, T&& object, Args&&... args) : _method{ core::forward<M>(method) },
-			_object{ core::forward<T>(object) }, _args{ core::forward<Args>(args)... } {}
+
+		template<typename F, typename U, typename... Ps, core::enable_if_t<sizeof...(Args) == sizeof...(Ps) &&
+			!(sizeof...(Ps) == 0 && core::is_same_v<core::pure_type_t<F>, task>) && 
+			core::is_same_v<core::pure_type_t<F>, M> && 
+			core::is_same_v<core::pure_type_t<T>, U>, 
+			bool> = true>
+		task(F&& method, U&& object, Ps&&... args) : _method{ core::forward<F>(method) },
+			_object{ core::forward<U>(object) }, _args{ core::forward<Ps>(args)... } {}
 
 		task(const task&) = delete;
 		task(task&&) = delete;
@@ -36,18 +42,20 @@ namespace control {
 		task& operator=(const task&) = delete;
 		task& operator=(task&&) = delete;
 
-		FORCEINLINE void invoke() { invoke_impl(core::make_index_sequence<sizeof...(Args)>{}); }
+		FORCEINLINE void invoke() {	
+			invoke_impl(core::bool_constant<core::is_pointer_v<core::pure_type_t<T>>>{},
+				core::make_index_sequence<sizeof...(Args)>{}
+			);
+		}
 
 	private:
-		template<typename U = T, auto... Is>
-		FORCEINLINE core::enable_if_t<core::is_pointer_v<core::pure_type_t<U>>, void>
-			invoke_impl(core::index_sequence<Is...>) {
+		template<size_t... Is>		
+		FORCEINLINE void invoke_impl(core::true_type, core::index_sequence<Is...>) {
 			(_object->*_method)(_args.template get<Is>()...);
 		}
 
-		template<typename U = T, auto... Is>
-		FORCEINLINE core::enable_if_t<!core::is_pointer_v<core::pure_type_t<U>>, void>
-			invoke_impl(core::index_sequence<Is...>) {
+		template<size_t... Is>		
+		FORCEINLINE void invoke_impl(core::false_type, core::index_sequence<Is...>) {
 			(_object.*_method)(_args.template get<Is>()...);
 		}
 
@@ -57,9 +65,9 @@ namespace control {
 		core::tuple<core::pure_type_t<Args>...> _args; /**< Собственное хранение аргументов без ссылочности. */
 	};
 
-	template<typename M, typename T, typename... Args>
-	task(M&&, T&&, Args&&...) -> task<core::pure_type_t<M>, core::pure_type_t<T>,
-		core::pure_type_t<Args>...>;
+	template<typename F, typename U, typename... Ps>
+	task(F&&, U&&, Ps&&...) -> task<core::pure_type_t<F>, core::pure_type_t<U>,
+		core::pure_type_t<Ps>...>;
 
 } /// !namespace control
 

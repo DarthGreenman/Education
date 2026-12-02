@@ -18,8 +18,10 @@
 #include <mhas.h>
 
 namespace core {
+
 	HAS_MEMBER(first, first);   /**< Проверяет наличие публичного поля first. */
 	HAS_MEMBER(second, second); /**< Проверяет наличие публичного поля second. */
+
 } /// !namespace core
 
 

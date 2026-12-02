@@ -70,9 +70,9 @@ namespace core {
 		 * @param head Аргумент для инициализации первого элемента.
 		 * @param tail Аргументы для инициализации последующих элементов.
 		 */
-		template<typename H, typename... T, typename = enable_if_t<sizeof... (Tail) == sizeof... (T) &&
-			!(sizeof...(T) == 0 && is_same_v<pure_type_t<H>, tuple>)>>
-			constexpr tuple(H&& head, T&&... tail) : tuple<Tail...>(forward<T>(tail)...),
+		template<typename H, typename... Ts, typename = enable_if_t<sizeof... (Tail) == sizeof... (Ts) &&
+			!(sizeof...(Ts) == 0 && is_same_v<pure_type_t<H>, tuple>)>>
+			constexpr tuple(H&& head, Ts&&... tail) : tuple<Tail...>(forward<Ts>(tail)...),
 			_value{ forward<H>(head) } {}
 
 		tuple(const tuple&) = default;

@@ -12,7 +12,7 @@
 
 #include <array.h>
 #include <common.h>
-#include <interfaces_traits_devices.h>
+#include <has_devices.h>
 #include <mcomp.h>
 #include <mconstr.h>
 #include <mrel.h>

@@ -55,7 +55,7 @@
 #include <analog_joystick.h>
 #include <button.h>
 #include <four_digit_indicator.h>
-#include <interfaces_traits_devices.h>
+#include <has_devices.h>
 #include <led.h>
 #include <liquid_crystal_display.h>
 #include <motion_sensor.h>
