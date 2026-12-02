@@ -84,7 +84,8 @@ namespace uno {
 		}
 
 		/** @brief Отправляет. */
-		void send(time_type now) {
+		void send(/*time_type now*/) {
+			const auto now = control::timer::now();
 			if(!_fsm.active || !_device)
 				return;
 
