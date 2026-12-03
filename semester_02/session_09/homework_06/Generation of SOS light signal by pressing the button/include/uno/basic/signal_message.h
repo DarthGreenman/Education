@@ -84,7 +84,7 @@ namespace uno {
 		}
 
 		/** @brief Отправляет. */
-		void send(/*time_type now*/) {
+		void send() {
 			const auto now = control::timer::now();
 			if(!_fsm.active || !_device)
 				return;
@@ -94,13 +94,12 @@ namespace uno {
 				return;
 			}
 
-			auto code = [this]() noexcept {
+			const auto [duration, signal] = [this]() noexcept {
 				using W = core::make_wider_type_t<time_type>;
 				const auto d = static_cast<W>((_codes[_fsm.index_code] >> 4) & 0b0000'1111) * 200U;
 				const auto s = static_cast<bool>(_codes[_fsm.index_code] & 0b0000'1111);
 				return core::pair<time_type, bool>{core::saturation_policy::template apply<time_type>(d), s};
-			};
-			auto [duration, signal] = code();
+			}();
 
 			/// Начало нового шага последовательности
 			if(!_fsm.new_code) {
