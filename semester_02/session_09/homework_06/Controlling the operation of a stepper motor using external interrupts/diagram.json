@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 125.4, "left": -0.6, "attrs": {} },
+    {
+      "type": "wokwi-a4988",
+      "id": "drv2",
+      "top": 14.6,
+      "left": 139.6,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stepper2",
+      "top": -125.5,
+      "left": 113.48,
+      "attrs": { "size": "11", "display": "steps", "arrow": "orange" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 25.4,
+      "left": 364.8,
+      "attrs": { "color": "red", "xray": "1", "label": "Launch / Stop", "bounce": "0" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 102.2,
+      "left": 364.8,
+      "attrs": { "color": "blue", "xray": "1", "label": "Direct",  "bounce": "0" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 158.4,
+      "left": 258.65,
+      "rotate": 90,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 158.4,
+      "left": 277.85,
+      "rotate": 90,
+      "attrs": { "value": "10000" }
+    }
+  ],
+  "connections": [
+    [ "drv2:SLEEP", "drv2:RESET", "green", [ "v19.2", "h-9.6" ] ],
+    [ "drv2:GND.1", "uno:GND.2", "black", [ "h0.08", "v-9.75", "h124.8", "v326.4", "h-157.5" ] ],
+    [ "drv2:VDD", "uno:5V", "red", [ "v-19.35", "h144.08", "v326.4", "h-176.6" ] ],
+    [ "stepper2:A-", "drv2:2B", "yellow", [ "v0" ] ],
+    [ "stepper2:A+", "drv2:2A", "yellow", [ "v0" ] ],
+    [ "stepper2:B+", "drv2:1A", "cyan", [ "v0" ] ],
+    [ "stepper2:B-", "drv2:1B", "cyan", [ "v0" ] ],
+    [ "drv2:ENABLE", "uno:12", "cyan", [ "v0" ] ],
+    [ "drv2:MS1", "uno:11", "#8f4814", [ "v0" ] ],
+    [ "drv2:MS2", "uno:10", "orange", [ "v0" ] ],
+    [ "drv2:MS3", "uno:9", "purple", [ "v0" ] ],
+    [ "drv2:STEP", "uno:8", "white", [ "v28.8", "h-19.2" ] ],
+    [ "drv2:DIR", "uno:7", "gold", [ "v38.4", "h-19.2" ] ],
+    [ "uno:2", "btn1:1.l", "orange", [ "v-96", "h4.1" ] ],
+    [ "uno:3", "btn2:1.l", "blue", [ "v0" ] ],
+    [ "r1:2", "uno:5V", "red", [ "v142.8", "h-128.6" ] ],
+    [ "r2:2", "uno:5V", "red", [ "v142.8", "h-147.8" ] ],
+    [ "uno:2", "r1:1", "orange", [ "v-96", "h52.1" ] ],
+    [ "uno:3", "r2:1", "blue", [ "v-19.2", "h80.8" ] ],
+    [ "btn1:2.r", "uno:GND.2", "black", [ "h19.4", "v-38.2", "h-124.8", "v326.4", "h-157.5" ] ],
+    [ "btn2:2.r", "uno:GND.2", "black", [ "h19.4", "v-115", "h-124.8", "v326.4", "h-157.5" ] ]
+  ],
+  "dependencies": {}
+}
