@@ -29,7 +29,6 @@ namespace control {
 	HAS_STATIC_METHOD(is_tick, bool, is_tick); /**< Проверяет наличие стаческого метода bool is_tick(). */
 	HAS_STATIC_METHOD(now, uint32_t, now);     /**< Проверяет наличие стаческого метода uin32_t now(). */
 
-
 } /// !namespace core
 
 #endif /// !defined(HAS_CONTROL_H_FOR_THE_COMPONENT_LIBRARY_PROJECT)
