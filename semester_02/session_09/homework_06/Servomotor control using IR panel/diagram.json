@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 87, "left": -154.2, "attrs": {} },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -207.77, "left": -156.8, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -53.65,
+      "left": 76.8,
+      "attrs": { "value": "1000" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 94, "left": 172.8, "attrs": {} },
+    {
+      "type": "wokwi-ir-receiver",
+      "id": "ir1",
+      "top": -92.58,
+      "left": 252.75,
+      "rotate": 90,
+      "attrs": {}
+    },
+    { "type": "wokwi-ir-remote", "id": "remote1", "top": -211.2, "left": -336, "attrs": {} }
+  ],
+  "connections": [
+    [ "lcd1:VSS", "uno:GND.2", "black", [ "v19.2", "h-48", "v374.4", "h188.1" ] ],
+    [ "lcd1:RW", "uno:GND.2", "black", [ "v19.2", "h-86.5", "v374.4", "h188.1" ] ],
+    [ "lcd1:K", "uno:GND.2", "black", [ "v19.2", "h-192", "v374.4", "h188.1" ] ],
+    [ "lcd1:VDD", "uno:5V", "red", [ "v48", "h-47.9", "v336", "h169" ] ],
+    [ "r1:2", "uno:5V", "red", [ "h8.4", "v19.2", "h-307.2", "v336", "h169" ] ],
+    [ "lcd1:A", "r1:1", "red", [ "v28.8", "h38.3" ] ],
+    [ "lcd1:RS", "uno:13", "white", [ "v144", "h67.5" ] ],
+    [ "lcd1:E", "uno:12", "cyan", [ "v134.4", "h57.6" ] ],
+    [ "lcd1:D0", "uno:11", "limegreen", [ "v124.8", "h57.7" ] ],
+    [ "lcd1:D1", "uno:10", "magenta", [ "v115.2", "h57.3" ] ],
+    [ "lcd1:D2", "uno:9", "purple", [ "v105.6", "h57.4" ] ],
+    [ "lcd1:D3", "uno:8", "gray", [ "v96", "h57.5" ] ],
+    [ "lcd1:D4", "uno:7", "violet", [ "v86.4", "h57.6" ] ],
+    [ "lcd1:D5", "uno:6", "blue", [ "v76.8", "h67.3" ] ],
+    [ "lcd1:D6", "uno:5", "gold", [ "v67.2", "h57.8" ] ],
+    [ "lcd1:D7", "uno:4", "orange", [ "v57.6", "h57.9" ] ],
+    [ "servo1:PWM", "uno:3", "blue", [ "h-38.4", "v-86.2", "h-57.6" ] ],
+    [ "servo1:V+", "uno:5V", "red", [ "h-28.8", "v-182.3", "h-307.2", "v336", "h169" ] ],
+    [ "servo1:GND", "uno:GND.2", "black", [ "h-19.2", "v-201.6", "h-326.4", "v374.4", "h182.4" ] ],
+    [ "ir1:GND", "uno:GND.2", "black", [ "h-28.8", "h-384", "v374.4", "h188.1" ] ],
+    [ "ir1:VCC", "uno:5V", "red", [ "h-38.4", "v19.2", "h-364.8", "v336", "h172.8" ] ],
+    [ "ir1:DAT", "uno:2", "violet", [ "h-28.8", "v19.2", "h-124.8" ] ]
+  ],
+  "dependencies": {}
+}
